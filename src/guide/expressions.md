@@ -39,9 +39,14 @@ Output will be generated as below
 
 <Example examplePage="/examples/path-expressions-dot.md" show="output" />
 
-Handlebars also supports a deprecated `/` syntax, so you could write the above template as:
+::: warning Deprecated path separator
+
+Older templates may use `/` instead of `.` between property names, as shown below. Use dot-separated paths in new
+templates. The `../` syntax for accessing a parent context is not deprecated.
 
 <Example examplePage="/examples/path-expressions-slash.md" show="template" />
+
+:::
 
 ## Changing the context
 
