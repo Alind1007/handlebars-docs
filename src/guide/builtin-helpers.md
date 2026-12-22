@@ -108,6 +108,19 @@ The first and last steps of iteration are noted via the [`@first`](../api-refere
 Nested `each` blocks may access the iteration variables via depth based paths. To access the parent index, for example,
 `{{@../index}}` can be used.
 
+For item properties, `../` follows changes of context, not the number of nested blocks. If two nested `each` blocks
+visit the same item, `../name` can skip the outer item. Name the items with
+[block parameters](block-helpers.md#block-parameters) instead. Here `outer.name` always comes from the outer loop, even
+when both loops are visiting the same person:
+
+```handlebars
+{{#each people as |outer|}}
+  {{#each @root.people as |inner|}}
+    <li>{{outer.name}} and {{inner.name}}</li>
+  {{/each}}
+{{/each}}
+```
+
 When the current item is itself an array, use [segment-literal notation](expressions.md#literal-segments) to read a
 fixed index. Plain `this[0]` is not valid Handlebars syntax; write `this.[0]` instead:
 
